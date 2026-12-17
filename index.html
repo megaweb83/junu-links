@@ -252,6 +252,8 @@
    준우네 육아템 데이터
    - 새 아이템은 items 맨 위(또는 date를 오늘 날짜로) 추가하면
      자동으로 최신순 정렬되어 1페이지 맨 앞에 옵니다.
+   - 카드 번호는 역순: 1페이지 맨 위(최신)가 가장 큰 번호(전체 개수),
+     마지막 페이지 맨 아래(가장 오래된 항목)가 1번입니다.
    - coupangUrl 은 쿠팡 파트너스에서 발급한 링크로 채우면 됩니다.
      비어 있으면(#) '링크 준비 중'으로 표시됩니다.
    ───────────────────────────────────────────────────────────── */
@@ -510,8 +512,10 @@ function render(){
   const start = (currentPage - 1) * ITEMS_PER_PAGE;
   const pageItems = all.slice(start, start + ITEMS_PER_PAGE);
 
+  /* 번호는 역순(최신 항목이 가장 큰 번호): 맨 위(최신) = 전체 개수, 맨 아래(가장 오래된 항목) = 1.
+     항목이 늘어나면(예: 17개) 맨 위가 17이 되고 1번은 항상 맨 뒤(가장 오래된 항목)에 남습니다. */
   document.getElementById("list").innerHTML = pageItems
-    .map((it, i) => cardHTML(it, start + i + 1, all[0].date)).join("");
+    .map((it, i) => cardHTML(it, all.length - (start + i), all[0].date)).join("");
 
   document.getElementById("countMeta").innerHTML =
     `총 <b>${all.length}</b>개 · 최신순`;
